@@ -11,7 +11,7 @@ export default async function SkoolEventsPage() {
   try {
     events = await prisma.skoolEvent.findMany({
       include: {
-        lead: {
+        Lead: {
           select: {
             id: true,
             firstName: true,

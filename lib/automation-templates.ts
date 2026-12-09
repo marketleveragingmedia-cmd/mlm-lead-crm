@@ -608,6 +608,309 @@ export const AUTOMATION_TEMPLATES: AutomationTemplate[] = [
       { subject: 'Ready to Get Started?', delayDays: 7, htmlContent: makeEmail('CTA', '<h2 style="color: #1E8E5A;">Your Next Step</h2><p>Run the cash flow simulator to see your potential.</p>'), textContent: '' },
     ],
   },
+
+  // 7-DAY FOUNDATION EXPERIENCE ACTIVATION (7 emails, 7 days)
+  // APPROVED: December 2026 - MzSamantha
+  // Entry trigger: Verified $97 Experience purchase (not lead capture alone)
+  // Day 01: Immediate | Days 02-07: +24h intervals
+  //
+  // REQUEST YOUR INVITATION URL (Emails 04-07 CTA):
+  // CAS uses Strategic Partner subdomains: https://{subdomain}.citizenactivation.com/request
+  // For NLC-owned Experience communications, use the NLC organization's subdomain.
+  //
+  // ✅ NLC SUBDOMAIN: nlc-main
+  // ✅ PRODUCTION URL: https://nlc-main.citizenactivation.com/request
+  // ✅ VERIFIED: Samantha Hill | Referral Code: 6177679329
+  //
+  // This routes to the NLC Strategic Partner, preserving:
+  // - Source attribution (NLC Experience communications)
+  // - Round Robin assignment rules
+  // - Invitation request workflows
+  // - Wallet Activation processes
+  //
+  // Individual Strategic Partners continue using their own subdomains.
+  // This URL applies ONLY to NLC-owned Foundation Experience email sequences.
+  //
+  // ⚠️ LAUNCH GATE: Recorded Masterclass must be uploaded and accessible in SKOOL classroom
+  // before enabling production sends that promise 24/7 On-Demand access.
+  //
+  {
+    id: 'foundation-experience-7day',
+    name: '7-Day Foundation Experience Activation',
+    description: 'Approved 7-email activation sequence for verified Foundation Experience purchasers',
+    triggerType: 'foundation_experience_purchase',
+    audienceKey: 'foundation-experience',
+    defaultFromDomain: 'm.networkleveragingcashflow.com',
+    defaultFromName: 'MzSamantha | Network Leveraging Cash Flow',
+    emails: [
+      // DAY 01 - Immediate
+      {
+        subject: 'Welcome, Cash Flow Visionary! Your Experience Begins NOW!',
+        delayDays: 0,
+        delayHours: 0,
+        delayUnit: 'hours',
+        htmlContent: makeEmail('Day 01 - Welcome', `
+          <p>Great Day, {{firstName}}!</p>
+          <p>Welcome to the <strong>Laying The Foundation For Success Experience 2026 - 2027!</strong></p>
+          <p>I Am excited to welcome you as an Official Cash Flow Visionary and Acknowledge your decision to take an intentional step toward Creating Cash Flow, Creating New Possibilities and establishing a Foundation for Long-Term Success.</p>
+          <p>You are now part of a growing Movement of Individuals who recognize that Everything Has Changed, and with Greater Awareness and Understanding comes the opportunity to do things differently.</p>
+          <h3 style="color: #C9A441;">Your Vision. Your Mission. Your Purpose.</h3>
+          <p>Whatever you desire to accomplish, Cash Flow can support that Purpose.</p>
+          <h2 style="color: #1E8E5A;">Your Experience Begins NOW!</h2>
+          <p>Inside our Network Leveraging Cash Flow Community, you have access to educational resources designed to help you expand your Understanding, recognize Greater Possibilities and move forward with Intention.</p>
+          <p>I encourage you to begin today by accessing the <strong>Laying The Foundation For Success Experience 2026 - 2027</strong> Classroom and reviewing the <strong>Cash Flow Injection Strategy Masterclass.</strong></p>
+          <p>The Masterclass is available to you 24/7, On-Demand, inside our Community.</p>
+          <p>You will gain a greater Understanding of Community Connections, Community Compounding and Community Cash Flow through our Connect • Activate • Duplicate Framework.</p>
+          <p><a href="https://skool.com/network-leveraging-cash-flow-4401" style="display: inline-block; background: #1E8E5A; color: white; padding: 12px 24px; text-decoration: none; border-radius: 6px; font-weight: 600;">Access Your Experience</a></p>
+          <p>The sooner you begin, the sooner you can begin identifying your next steps and establishing Momentum.</p>
+          <p>I encourage you to introduce yourself inside the Community, share your Vision and begin making meaningful Connections.</p>
+          <p>Remember, you are part of something much greater.</p>
+          <p><strong>We The People Have The Power to Create a Parallel Economy.</strong></p>
+          <p>Build Awareness.<br/>Expand Understanding.<br/>Experience The Solution.</p>
+          <p><strong>The Time Is NOW!</strong></p>
+          <p>With Purpose and Intention,</p>
+          <p><strong>MzSamantha</strong><br/>Visionary-Founder<br/>Network Leveraging Cash Flow | Cash Flow Visionaries</p>
+          <p><strong>Connect • Activate • Duplicate</strong></p>
+        `),
+        textContent: '',
+      },
+      // DAY 02 - 24 hours
+      {
+        subject: 'Everything Has Changed. Your Opportunity Begins NOW!',
+        delayDays: 1,
+        delayHours: 24,
+        delayUnit: 'hours',
+        htmlContent: makeEmail('Day 02 - Everything Has Changed', `
+          <p>Great Day, {{firstName}}!</p>
+          <p>Yesterday, you made an intentional decision to begin <strong>Laying The Foundation For Success Experience 2026 - 2027.</strong></p>
+          <p>Today, I want to encourage you to build upon that decision with Action.</p>
+          <p>Everything continues to change at an accelerated pace.</p>
+          <ul>
+            <li>Technology has changed.</li>
+            <li>Banking has changed.</li>
+            <li>The Economy has changed.</li>
+            <li>The way we Connect has changed.</li>
+            <li>The way we Create Cash Flow has changed.</li>
+          </ul>
+          <p>And with these changes come Greater Possibilities.</p>
+          <h2 style="color: #1E8E5A;">It’s Time to See Money in a Completely Different Way!</h2>
+          <p>One of the most important resources available to you inside your Experience is the <strong>Cash Flow Injection Strategy Masterclass.</strong></p>
+          <p>Through this Masterclass, you will gain a greater Understanding of:</p>
+          <ul>
+            <li>The Network Effect</li>
+            <li>The Prosumer Economy</li>
+            <li>Community Connections</li>
+            <li>Community Compounding</li>
+            <li>Immediate and Residual Cash Flow</li>
+            <li>Our Connect • Activate • Duplicate Framework</li>
+          </ul>
+          <p>I encourage you to make reviewing this Masterclass a priority TODAY.</p>
+          <p>It is available to you 24/7, On-Demand, inside the Network Leveraging Cash Flow Community Classroom.</p>
+          <p><a href="https://skool.com/network-leveraging-cash-flow-4401" style="display: inline-block; background: #1E8E5A; color: white; padding: 12px 24px; text-decoration: none; border-radius: 6px; font-weight: 600;">Experience The Masterclass</a></p>
+          <p>As you review the Masterclass, begin thinking about your existing Relationships, your Networks, your Community and the possibilities of coming together with a shared Purpose.</p>
+          <p>Imagine what could become possible for you and those you are already connected to through Greater Awareness, Understanding and intentional Participation.</p>
+          <p><strong>Connection Creates the Foundation.<br/>Duplication Creates the Momentum.</strong></p>
+          <p>Cash Flow is not the Purpose.<br/>Cash Flow Supports the Purpose.</p>
+          <p><strong>The Time Is NOW!</strong></p>
+          <p>With Purpose and Intention,</p>
+          <p><strong>MzSamantha</strong><br/>Visionary-Founder<br/>Network Leveraging Cash Flow | Cash Flow Visionaries</p>
+          <p><strong>Connect • Activate • Duplicate</strong></p>
+        `),
+        textContent: '',
+      },
+      // DAY 03 - 48 hours
+      {
+        subject: 'Your Vision. Your Purpose. Your Cash Flow.',
+        delayDays: 2,
+        delayHours: 48,
+        delayUnit: 'hours',
+        htmlContent: makeEmail('Day 03 - Your Vision', `
+          <p>Great Day, {{firstName}}!</p>
+          <p>As you continue through <strong>Laying The Foundation For Success Experience 2026 - 2027</strong>, I want you to take a moment to consider something very important.</p>
+          <h2 style="color: #1E8E5A;">What Will Move YOUR Vision Forward?</h2>
+          <p>What have you desired to accomplish?</p>
+          <p>What have you wanted to create, establish or experience that additional Cash Flow could help make possible?</p>
+          <p>Perhaps it is establishing greater financial stability for your Family, expanding your Business, supporting your Ministry, preparing for retirement or creating a greater IMPACT within your Community.</p>
+          <p>Whatever your Vision, Mission or Purpose may be, I want you to remember this:</p>
+          <p><strong>Cash Flow is not the Purpose.<br/>Cash Flow Supports the Purpose.</strong></p>
+          <h3 style="color: #C9A441;">Begin Exploring Your Possibilities</h3>
+          <p>Inside your Experience, you have access to Vision & Goals resources, your Vision & Goals Action Plan and the Cash Flow Injection Simulator.</p>
+          <p>These resources are designed to help you establish greater Clarity and begin connecting your Vision with practical possibilities.</p>
+          <p>If you have not yet reviewed the <strong>Cash Flow Injection Strategy Masterclass</strong>, I encourage you to make that a priority TODAY.</p>
+          <p>Then take some time to explore the <strong>Cash Flow Injection Simulator</strong>, where you can model different Connection and Duplication scenarios and gain a greater Understanding of the Cash Flow illustrations presented in the Masterclass.</p>
+          <p><a href="https://simulator.cashflowvisionaries.com" style="display: inline-block; background: #C9A441; color: white; padding: 12px 24px; text-decoration: none; border-radius: 6px; font-weight: 600;">Explore the Cash Flow Injection Simulator</a></p>
+          <h3 style="color: #C9A441;">Who Are You Already Connected To?</h3>
+          <p>Begin considering the People within your existing Networks.</p>
+          <p>Your Family.<br/>Your Friends.<br/>Your Business Associates.<br/>Your Community.</p>
+          <p>Who do you know who could also benefit from Greater Awareness, Understanding and the opportunity to create additional Cash Flow?</p>
+          <p>Imagine what becomes possible when People begin moving together with Intention and a shared Purpose.</p>
+          <p><strong>Community Connections.<br/>Community Compounding.<br/>Community Cash Flow.</strong></p>
+          <p>I encourage you to continue engaging with the resources available to you inside our Community.</p>
+          <p><a href="https://skool.com/network-leveraging-cash-flow-4401" style="display: inline-block; background: #1E8E5A; color: white; padding: 12px 24px; text-decoration: none; border-radius: 6px; font-weight: 600;">Access Your Experience</a></p>
+          <p>Your Vision deserves your Attention, your Intention and your Action.</p>
+          <p><strong>The Time Is NOW!</strong></p>
+          <p>With Purpose and Intention,</p>
+          <p><strong>MzSamantha</strong><br/>Visionary-Founder<br/>Network Leveraging Cash Flow | Cash Flow Visionaries</p>
+          <p><strong>Connect • Activate • Duplicate</strong></p>
+        `),
+        textContent: '',
+      },
+      // DAY 04 - 72 hours
+      {
+        subject: 'Understanding Becomes Action. Are You Ready?',
+        delayDays: 3,
+        delayHours: 72,
+        delayUnit: 'hours',
+        htmlContent: makeEmail('Day 04 - Understanding Becomes Action', `
+          <p>Great Day, {{firstName}}!</p>
+          <p>As you continue through <strong>Laying The Foundation For Success Experience 2026 - 2027</strong>, I want to encourage you to move beyond simply recognizing Greater Possibilities and begin taking the steps necessary to make them tangible.</p>
+          <p><strong>Awareness Creates Understanding.<br/>Understanding Inspires Action.<br/>Action Creates Momentum.</strong></p>
+          <p>Through the Cash Flow Injection Strategy Masterclass, you have an opportunity to understand how Community Connections, Community Compounding and Community Cash Flow work together through our <strong>Connect • Activate • Duplicate Framework.</strong></p>
+          <p>If you have not yet completed the Masterclass, I encourage you to do so TODAY.</p>
+          <p><a href="https://skool.com/network-leveraging-cash-flow-4401" style="display: inline-block; background: #1E8E5A; color: white; padding: 12px 24px; text-decoration: none; border-radius: 6px; font-weight: 600;">Access Your Experience</a></p>
+          <h2 style="color: #1E8E5A;">Are You Ready to Experience The Solution?</h2>
+          <p>One of the most exciting aspects of this Experience is the opportunity to move forward with a practical Strategy that connects People, Technology, Community and Cash Flow.</p>
+          <p>Your next step is to Request Your Invitation to our private, invitation-only network.</p>
+          <p>Through the Invitation process, you will receive an introduction to the private network, its participation details and guidance through the onboarding and Wallet Activation process.</p>
+          <p><a href="https://nlc-main.citizenactivation.com/request" style="display: inline-block; background: #C9A441; color: white; padding: 12px 24px; text-decoration: none; border-radius: 6px; font-weight: 600;">Request Your Invitation</a></p>
+          <p>Begin thinking about the meaningful Connections you can make and the People within your existing Networks who would also appreciate this opportunity to expand their Awareness and Understanding.</p>
+          <p>Your existing Relationships could become the Foundation for something much greater.</p>
+          <h3 style="color: #C9A441;">Everything Begins With Action</h3>
+          <p>You have a Vision.<br/>You have a Purpose.<br/>You have an opportunity to begin moving forward with Intention.</p>
+          <p><strong>Connection Creates the Foundation.<br/>Duplication Creates the Momentum.</strong></p>
+          <p>I encourage you to make today a day of intentional Action.</p>
+          <p>Build Awareness.<br/>Expand Understanding.<br/>Experience The Solution.</p>
+          <p><strong>The Time Is NOW!</strong></p>
+          <p>With Purpose and Intention,</p>
+          <p><strong>MzSamantha</strong><br/>Visionary-Founder<br/>Network Leveraging Cash Flow | Cash Flow Visionaries</p>
+          <p><strong>Connect • Activate • Duplicate</strong></p>
+        `),
+        textContent: '',
+      },
+      // DAY 05 - 96 hours
+      {
+        subject: 'The Power of Connection. Who Are Your Three?',
+        delayDays: 4,
+        delayHours: 96,
+        delayUnit: 'hours',
+        htmlContent: makeEmail('Day 05 - Power of Connection', `
+          <p>Great Day, {{firstName}}!</p>
+          <p>One of the most powerful things I want you to recognize as you continue through <strong>Laying The Foundation For Success Experience 2026 - 2027</strong> is the value of the Relationships you already have.</p>
+          <p>You are already connected.</p>
+          <p>You have Family, Friends, Business Associates, Professional Networks and Communities.</p>
+          <p>Within those existing Relationships are People who have their own Visions, Missions, Goals and Purposes.</p>
+          <p>People who would appreciate the opportunity to gain Greater Awareness, expand their Understanding and explore new possibilities for creating Cash Flow.</p>
+          <h2 style="color: #1E8E5A;">Who Are Your Three?</h2>
+          <p>Through the Cash Flow Injection Strategy Masterclass, we introduce the foundational principle of connecting three through our <strong>Connect • Activate • Duplicate Framework.</strong></p>
+          <p>I encourage you to take a moment TODAY and identify three People with whom you would like to share what you are learning.</p>
+          <p>Think about People who are open to learning, recognize the importance of creating additional Cash Flow and understand the value of Community.</p>
+          <p>Every meaningful Connection begins with a Conversation.</p>
+          <p>Every Conversation creates an opportunity to Build Awareness and Expand Understanding.</p>
+          <h3 style="color: #C9A441;">The Power Is in the Framework</h3>
+          <p><strong>CONNECT</strong><br/>Establish meaningful Relationships through Awareness and Understanding.</p>
+          <p><strong>ACTIVATE</strong><br/>Experience the Solution through Wallet Activation.</p>
+          <p><strong>DUPLICATE</strong><br/>Help others understand and apply the same Framework.</p>
+          <p>Through this process, individual Connections can expand into Community Connections, Community Compounding and Community Cash Flow.</p>
+          <p>If you have not yet taken your next step toward experiencing the Solution, I encourage you to do so TODAY.</p>
+          <p><a href="https://nlc-main.citizenactivation.com/request" style="display: inline-block; background: #C9A441; color: white; padding: 12px 24px; text-decoration: none; border-radius: 6px; font-weight: 600;">Request Your Invitation</a></p>
+          <p>And if you have already requested your Invitation, continue preparing yourself for intentional Participation.</p>
+          <p>Your first three Connections can become the beginning of a much greater Community.</p>
+          <p><strong>One Connection Can Create Awareness.<br/>Connected Communities Can Multiply IMPACT.</strong></p>
+          <p>Stay Connected. Stay Engaged. Keep Moving Forward.</p>
+          <p><a href="https://skool.com/network-leveraging-cash-flow-4401" style="display: inline-block; background: #1E8E5A; color: white; padding: 12px 24px; text-decoration: none; border-radius: 6px; font-weight: 600;">Access Your Experience</a></p>
+          <p><strong>Connection Creates the Foundation.<br/>Duplication Creates the Momentum.</strong></p>
+          <p><strong>The Time Is NOW!</strong></p>
+          <p>With Purpose and Intention,</p>
+          <p><strong>MzSamantha</strong><br/>Visionary-Founder<br/>Network Leveraging Cash Flow | Cash Flow Visionaries</p>
+          <p><strong>Connect • Activate • Duplicate</strong></p>
+        `),
+        textContent: '',
+      },
+      // DAY 06 - 120 hours
+      {
+        subject: 'Connection Creates the Foundation. Duplication Creates the Momentum.',
+        delayDays: 5,
+        delayHours: 120,
+        delayUnit: 'hours',
+        htmlContent: makeEmail('Day 06 - Duplication', `
+          <p>Great Day, {{firstName}}!</p>
+          <p>As you continue through <strong>Laying The Foundation For Success Experience 2026 - 2027</strong>, I want to encourage you to look beyond your individual Participation and begin recognizing the greater possibilities of Community.</p>
+          <p>Yesterday, I encouraged you to identify three People within your existing Networks.</p>
+          <p>Today, I want you to consider what becomes possible when those three People gain the same Awareness and Understanding and begin applying the same Framework.</p>
+          <h2 style="color: #1E8E5A;">The Power of Duplication</h2>
+          <p>Imagine connecting with three People.</p>
+          <p>Those three Connect with their three.</p>
+          <p>Those Connections continue expanding through meaningful Relationships, shared Understanding and intentional Participation.</p>
+          <p><strong>Community Connections.<br/>Community Compounding.<br/>Community Cash Flow.</strong></p>
+          <p>This is the principle of leveraging networks and the Foundation of our <strong>Connect • Activate • Duplicate Framework.</strong></p>
+          <p>The Cash Flow Injection Strategy Masterclass and Cash Flow Injection Simulator provide illustrations of how this Framework can work as Connections expand and qualifying Wallet Activations occur.</p>
+          <p><a href="https://simulator.cashflowvisionaries.com" style="display: inline-block; background: #C9A441; color: white; padding: 12px 24px; text-decoration: none; border-radius: 6px; font-weight: 600;">Explore the Cash Flow Injection Simulator</a></p>
+          <h3 style="color: #C9A441;">Your Vision Is Part of a Greater Vision</h3>
+          <p>Imagine the possibilities when Individuals, Families, Businesses, Ministries, Organizations and entire Communities begin working together with a greater Understanding of how Cash Flow can be created and circulated.</p>
+          <p>Imagine the IMPACT this could have on the People and Communities you care about.</p>
+          <p>This is why your Participation matters.</p>
+          <p>This is why your Connections matter.</p>
+          <p>This is why Duplication matters.</p>
+          <p><strong>The Vision is Bigger than Location.<br/>The Mission is Bigger than Borders.<br/>The Movement is Bigger than what People can See, Believe and Comprehend.</strong></p>
+          <p>If you are ready to experience the Solution, I encourage you to take your next step.</p>
+          <p><a href="https://nlc-main.citizenactivation.com/request" style="display: inline-block; background: #C9A441; color: white; padding: 12px 24px; text-decoration: none; border-radius: 6px; font-weight: 600;">Request Your Invitation</a></p>
+          <p>Continue expanding your Understanding and engaging with the resources available inside our Community.</p>
+          <p><a href="https://skool.com/network-leveraging-cash-flow-4401" style="display: inline-block; background: #1E8E5A; color: white; padding: 12px 24px; text-decoration: none; border-radius: 6px; font-weight: 600;">Access Your Experience</a></p>
+          <p>Remember:</p>
+          <p><strong>We The People Have The Power to Create a Parallel Economy.</strong></p>
+          <p>Cash Flow is not the Purpose.<br/>Cash Flow Supports the Purpose.</p>
+          <p><strong>The Time Is NOW!</strong></p>
+          <p>With Purpose and Intention,</p>
+          <p><strong>MzSamantha</strong><br/>Visionary-Founder<br/>Network Leveraging Cash Flow | Cash Flow Visionaries</p>
+          <p><strong>Connect • Activate • Duplicate</strong></p>
+        `),
+        textContent: '',
+      },
+      // DAY 07 - 144 hours
+      {
+        subject: 'The Time Is NOW! What Will You Do With What You Know?',
+        delayDays: 6,
+        delayHours: 144,
+        delayUnit: 'hours',
+        htmlContent: makeEmail('Day 07 - The Time Is NOW', `
+          <p>Great Day, {{firstName}}!</p>
+          <p>Over the past seven days, I have encouraged you to Build Awareness, Expand Understanding and begin recognizing the Greater Possibilities available to you through <strong>Laying The Foundation For Success Experience 2026 - 2027.</strong></p>
+          <p>Today, I want to ask you a very important question.</p>
+          <h2 style="color: #1E8E5A;">What Will You Do With What You Know?</h2>
+          <p>Everything continues to change at an accelerated pace. This is a Time for Awareness, Preparation, Connection and intentional Action.</p>
+          <p>You have an opportunity to begin laying a different Foundation for your Future and the Future of those you are connected to.</p>
+          <h3 style="color: #C9A441;">Your Vision Deserves Action</h3>
+          <p>What would you like to accomplish in 2027?</p>
+          <p>What would additional Cash Flow make possible for you, your Family, your Business, your Ministry or your Community?</p>
+          <p>Who are the three People you could begin sharing this Experience with TODAY?</p>
+          <p>You have access to a Community, educational resources, the Cash Flow Injection Strategy Masterclass and a practical Framework designed to help you begin moving forward with Intention.</p>
+          <p><strong>Connect • Activate • Duplicate</strong></p>
+          <p>The opportunity to begin is before you.</p>
+          <h3 style="color: #C9A441;">Take Your Next Step</h3>
+          <p>If you have not yet completed the Cash Flow Injection Strategy Masterclass, I encourage you to make that a priority.</p>
+          <p><a href="https://skool.com/network-leveraging-cash-flow-4401" style="display: inline-block; background: #1E8E5A; color: white; padding: 12px 24px; text-decoration: none; border-radius: 6px; font-weight: 600;">Access Your Experience</a></p>
+          <p>If you have completed the Masterclass and are ready to explore Participation in the Solution, take your next step.</p>
+          <p><a href="https://nlc-main.citizenactivation.com/request" style="display: inline-block; background: #C9A441; color: white; padding: 12px 24px; text-decoration: none; border-radius: 6px; font-weight: 600;">Request Your Invitation</a></p>
+          <p>If you have already Activated your wallet, continue working with your Strategic Partner, engaging with our Community and establishing your first three meaningful Connections.</p>
+          <h3 style="color: #C9A441;">We Are Creating Something Greater Together</h3>
+          <p>The Power of this Movement is in People coming together with shared Awareness, Understanding, Intention and Purpose.</p>
+          <p><strong>Community Connections.<br/>Community Compounding.<br/>Community Cash Flow.</strong></p>
+          <p>We have an opportunity to establish stronger Families, stronger Businesses, stronger Ministries and stronger Communities.</p>
+          <p><strong>We The People Have The Power to Create a Parallel Economy.</strong></p>
+          <p>Remember, your Experience does not end today. Continue learning, connecting, participating and engaging with our Community.</p>
+          <p>Your Vision Matters.<br/>Your Purpose Matters.<br/>Your Participation Matters.</p>
+          <p>Cash Flow is not the Purpose.<br/>Cash Flow Supports the Purpose.</p>
+          <p><strong>Connection Creates the Foundation.<br/>Duplication Creates the Momentum.</strong></p>
+          <p>Let’s Make 2027 Amazing!</p>
+          <p><strong>The Time Is NOW!</strong></p>
+          <p>With Purpose and Intention,</p>
+          <p><strong>MzSamantha</strong><br/>Visionary-Founder<br/>Network Leveraging Cash Flow | Cash Flow Visionaries</p>
+          <p><strong>Connect • Activate • Duplicate</strong></p>
+        `),
+        textContent: '',
+      },
+    ],
+  },
 ];
 
 // Helper functions

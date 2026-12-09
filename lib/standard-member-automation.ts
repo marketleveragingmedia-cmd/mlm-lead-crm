@@ -146,8 +146,8 @@ export async function processScheduledEmails(): Promise<ProcessResult> {
         scheduledFor: { lte: now },
       },
       include: {
-        lead: true,
-        enrollment: true,
+        Lead: true,
+        AutomationEnrollment: true,
       },
       orderBy: { scheduledFor: 'asc' },
       take: 50, // Process in batches
@@ -158,7 +158,7 @@ export async function processScheduledEmails(): Promise<ProcessResult> {
     for (const scheduledEmail of dueEmails) {
       try {
         // TIER CHECK: Cancel if member upgraded to Premium
-        if (scheduledEmail.lead.skoolPlan === 'Premium') {
+        if (scheduledEmail.Lead.skoolPlan === 'Premium') {
           await prisma.scheduledEmail.update({
             where: { id: scheduledEmail.id },
             data: {
@@ -172,18 +172,18 @@ export async function processScheduledEmails(): Promise<ProcessResult> {
           await checkAndUpdateEnrollmentStatus(scheduledEmail.enrollmentId);
 
           result.emailsCancelled++;
-          console.log(`Cancelled email for ${scheduledEmail.lead.email} - upgraded to Premium`);
+          console.log(`Cancelled email for ${scheduledEmail.Lead.email} - upgraded to Premium`);
           continue;
         }
 
         // PERSONALIZE CONTENT
-        const personalizedSubject = personalizeBasic(scheduledEmail.subject, scheduledEmail.lead);
-        const personalizedHtml = await personalizeContent(scheduledEmail.htmlContent, scheduledEmail.lead);
-        const personalizedText = await personalizeContent(scheduledEmail.textContent, scheduledEmail.lead);
+        const personalizedSubject = personalizeBasic(scheduledEmail.subject, scheduledEmail.Lead);
+        const personalizedHtml = await personalizeContent(scheduledEmail.htmlContent, scheduledEmail.Lead);
+        const personalizedText = await personalizeContent(scheduledEmail.textContent, scheduledEmail.Lead);
 
         // SEND VIA RESEND API
         const sendResult = await sendEmailViaResend({
-          to: scheduledEmail.lead.email,
+          to: scheduledEmail.Lead.email,
           subject: personalizedSubject,
           html: personalizedHtml,
           text: personalizedText,
@@ -204,7 +204,7 @@ export async function processScheduledEmails(): Promise<ProcessResult> {
           });
 
           result.emailsSent++;
-          console.log(`Sent Email ${scheduledEmail.emailIndex} to ${scheduledEmail.lead.email}`);
+          console.log(`Sent Email ${scheduledEmail.emailIndex} to ${scheduledEmail.Lead.email}`);
         } else {
           // Handle failure - retry logic
           const retryCount = scheduledEmail.retryCount || 0;
@@ -219,7 +219,7 @@ export async function processScheduledEmails(): Promise<ProcessResult> {
                 scheduledFor: new Date(now.getTime() + 60 * 60 * 1000), // Retry in 1 hour
               },
             });
-            console.log(`Scheduled retry for ${scheduledEmail.lead.email} (attempt ${retryCount + 1})`);
+            console.log(`Scheduled retry for ${scheduledEmail.Lead.email} (attempt ${retryCount + 1})`);
           } else {
             // Max retries exceeded - mark as failed
             await prisma.scheduledEmail.update({
@@ -230,7 +230,7 @@ export async function processScheduledEmails(): Promise<ProcessResult> {
               },
             });
             result.emailsFailed++;
-            result.errors.push(`Failed to send to ${scheduledEmail.lead.email}: ${sendResult.error}`);
+            result.errors.push(`Failed to send to ${scheduledEmail.Lead.email}: ${sendResult.error}`);
           }
         }
       } catch (emailError: any) {

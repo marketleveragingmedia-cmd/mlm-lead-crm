@@ -1018,7 +1018,7 @@ export const masterclassBody = `
 <nav class="nav">
   <div class="shell nav-inner">
     <div class="brand serif">CASH FLOW VISIONARIES<small>NETWORK LEVERAGING CASH FLOW</small></div>
-    <a class="btn" href="#register">Reserve My Seat</a>
+    <a class="btn" href="#register">Access The Masterclass</a>
   </div>
 </nav>
 
@@ -1028,17 +1028,16 @@ export const masterclassBody = `
       <div class="kicker">Cash Flow Injection Strategy Masterclass</div>
       <h1 class="serif">Nobody Teaches This.</h1>
       <h2>How Connections, Community And Duplication Can Create Sustainable Residual Cash Flow.</h2>
-      <p class="lead">A Live Masterclass Designed To Introduce A Different Way Of Seeing Cash Flow, Community And What Is Possible In Today&apos;s Economy.</p>
+      <p class="lead">An On-Demand Masterclass Designed To Introduce A Different Way Of Seeing Cash Flow, Community And What Is Possible In Today&apos;s Economy.</p>
       <div class="meta-row">
-        <span class="pill">Thursday, December 3, 2026</span>
-        <span class="pill">11:00 AM Eastern Time</span>
-        <span class="pill">Premium SKOOL Membership: $50 Per Year</span>
+        <span class="pill">24/7 On-Demand Access</span>
+        <span class="pill">Inside the NLC Community Classroom</span>
       </div>
-      <p class="hero-note">The $50 Annual Premium Membership Includes The Live Masterclass, One Year Of Premium SKOOL Access And Official Cash Flow Visionary Status.</p>
+      <p class="hero-note">The $97 One-Time Experience Includes The On-Demand Masterclass, Official Cash Flow Visionary Status And Access To The Laying The Foundation For Success Experience 2026 - 2027.</p>
     </div>
 
     <div class="registration-card" id="register">
-      <div class="kicker">Reserve Your Seat</div>
+      <div class="kicker">Access The Masterclass</div>
       <h3 class="serif">Cash Flow Injection Strategy Masterclass</h3>
       <p>See What Has Changed, Why Cash Flow Matters Now And How Strategy, Community, Technology And Participation Can Be Leveraged To Create Sustainable Residual Cash Flow.</p>
       <form id="masterclass-registration-form" class="registration-form" action="#" method="post" novalidate>
@@ -1062,7 +1061,7 @@ export const masterclassBody = `
           </label>
         </div>
         <div class="form-actions">
-          <button class="btn" type="submit">Continue To Registration</button>
+          <button class="btn" type="submit">Continue To Access</button>
           <a class="btn secondary" href="#discover">See What You Will Discover</a>
         </div>
       </form>
@@ -1232,7 +1231,7 @@ export const masterclassBody = `
 <section class="section resource-section">
   <div class="shell">
     <div class="eyebrow" style="text-align:center">Included In The Experience</div>
-    <h2 class="serif" style="text-align:center">The Value Extends Beyond The Live Session.</h2>
+    <h2 class="serif" style="text-align:center">The Value Extends Beyond The Masterclass.</h2>
     <p class="section-intro" style="text-align:center;margin-left:auto;margin-right:auto">Along with the Masterclass, you will be introduced to foundational resources that support awareness, understanding and intentional participation.</p>
     <div class="resource-grid">
       <article class="resource">
@@ -1277,20 +1276,20 @@ export const masterclassBody = `
 <section class="cta-section" id="final">
   <div class="shell cta-card">
     <div>
-      <div class="eyebrow">Thursday, December 3, 2026 | 11:00 AM Eastern Time</div>
+      <div class="eyebrow">24/7 On-Demand Access • Inside the NLC Community</div>
       <h2 class="serif">Nobody Teaches This.</h2>
       <p style="font-size:1.08rem;max-width:720px">The world has changed. Technology has changed. What is possible has changed. Now you have an opportunity to understand the strategy.</p>
       <div class="cta-meta">
-        <span class="pill">Live Masterclass</span>
-        <span class="pill">One Year Premium SKOOL Access</span>
+        <span class="pill">On-Demand Masterclass</span>
+        <span class="pill">Foundation Experience Access</span>
         <span class="pill">Official Cash Flow Visionary Status</span>
       </div>
     </div>
     <div class="cta-box">
-      <div class="kicker">Premium SKOOL Membership</div>
-      <strong>$50 Per Year</strong>
-      <p style="margin:0">Includes The Live Masterclass, One Year Of Premium SKOOL Access And Official Cash Flow Visionary Status.</p>
-      <a class="btn" href="#register">Reserve My Seat</a>
+      <div class="kicker">Laying The Foundation For Success Experience</div>
+      <strong>$97 One-Time</strong>
+      <p style="margin:0">Includes The On-Demand Masterclass, Official Cash Flow Visionary Status And Access To The Laying The Foundation For Success Experience 2026 - 2027.</p>
+      <a class="btn" href="#register">Access The Masterclass</a>
     </div>
   </div>
 </section>

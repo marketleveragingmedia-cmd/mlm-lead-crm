@@ -23,7 +23,7 @@ export async function getPersonalizedSimulatorResults(
     // Query Simulator database for most recent completed result
     const simulatorResult = await prisma.simulatorResult.findFirst({
       where: {
-        lead: {
+        Lead: {
           email: leadEmail,
         },
         simulatorCompleted: true,

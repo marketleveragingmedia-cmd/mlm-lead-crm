@@ -56,9 +56,9 @@ async function verifyWebinarJamRegistration() {
       console.log(`   - Created: ${reg.createdAt}`);
       console.log(`   - Status: ${reg.status}`);
       console.log(`   - Source: ${reg.source || 'N/A'}`);
-      console.log(`   - Webinar ID: ${reg.webinarId || 'N/A'}`);
-      console.log(`   - WebinarJam ID: ${reg.webinarJamRegistrationId || 'N/A'}`);
-      console.log(`   - Qualified: ${reg.qualified ? '✅ YES' : '❌ NO'}`);
+      console.log(`   - Webinar Event ID: ${reg.webinarEventId || 'N/A'}`);
+      console.log(`   - WebinarJam ID: ${reg.webinarJamRegistrantId || 'N/A'}`);
+      console.log(`   - Qualified: ${reg.qualifiedAt ? '✅ YES' : '❌ NO'}`);
       console.log(`   - Qualified At: ${reg.qualifiedAt || 'N/A'}`);
     });
   }

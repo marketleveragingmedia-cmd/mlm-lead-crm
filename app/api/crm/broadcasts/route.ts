@@ -57,6 +57,7 @@ export async function POST(request: NextRequest) {
         fromEmail,
         scheduledFor: scheduledFor ? new Date(scheduledFor) : null,
         status: sendNow ? 'sending' : scheduledFor ? 'scheduled' : 'draft',
+        updatedAt: new Date(),
       },
     });
 

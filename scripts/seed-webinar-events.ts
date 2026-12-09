@@ -50,7 +50,8 @@ async function main() {
           requiredSkoolPlan: config.requiredSkoolPlan,
           skoolPlansUrl: config.skoolPlansUrl,
           registrationPageUrl: config.registrationPageUrl,
-          active: config.active
+          active: config.active,
+          updatedAt: new Date()
         }
       });
       console.log(`✅ Created webinar event: ${config.webinarId}`);

@@ -1,6 +1,14 @@
 // WebinarJam Webhook Handler
 // Handles: register, attend, miss, leave_early events
 // Authentication: Bearer token
+//
+// TRANSITION NOTE (Dec 2026): Scheduled Masterclass delivery is PAUSED.
+// The Cash Flow Injection Strategy Masterclass is now 24/7 On-Demand.
+// This handler is PRESERVED for future webinar events but GATED for the
+// retired CFI-2026-12-03 scheduled event. Set WEBINARJAM_SCHEDULED_ACTIVE=true
+// to re-enable scheduled WebinarJam processing for new events.
+//
+// Reactivation: Set env WEBINARJAM_SCHEDULED_ACTIVE=true or update this gate.
 
 import { NextRequest, NextResponse } from 'next/server';
 import { prisma } from '@/lib/prisma';
@@ -8,8 +16,46 @@ import { enqueueTag } from '@/lib/global-control-outbox';
 
 const WEBHOOK_SECRET = process.env.WEBINARJAM_WEBHOOK_SECRET;
 
+// Gate for scheduled masterclass processing (Dec 2026 transition)
+// Set to 'true' to re-enable for future webinar events
+const SCHEDULED_ACTIVE = process.env.WEBINARJAM_SCHEDULED_ACTIVE === 'true';
+
+// Retired scheduled event IDs - these are PRESERVED but not actively processed
+const RETIRED_SCHEDULED_EVENTS = [
+  32,  // Cash Flow Injection Strategy Masterclass webinarJamWebinarId
+];
+
 export async function POST(req: NextRequest) {
   try {
+    // 0. Check if scheduled processing is gated
+    if (!SCHEDULED_ACTIVE) {
+      // Parse to check if this is a retired event
+      const bodyText = await req.text();
+      let payload;
+      try {
+        payload = JSON.parse(bodyText);
+      } catch {
+        return NextResponse.json({ error: 'Invalid JSON' }, { status: 400 });
+      }
+      
+      const webinarId = payload?.webinar?.id;
+      if (webinarId && RETIRED_SCHEDULED_EVENTS.includes(webinarId)) {
+        console.log(`⏸️ WebinarJam webhook GATED: Scheduled masterclass processing is paused for webinar ${webinarId}`);
+        console.log(`   Event type: ${payload?.trigger}, Email: ${payload?.lead?.email}`);
+        console.log(`   To reactivate: Set WEBINARJAM_SCHEDULED_ACTIVE=true`);
+        // Return 200 to acknowledge receipt but skip processing
+        return NextResponse.json({ 
+          success: true, 
+          message: 'Scheduled masterclass processing paused - event acknowledged but not processed',
+          gated: true
+        }, { status: 200 });
+      }
+      
+      // For non-retired events, we need to re-parse since we consumed the body
+      // Create a new request-like object with the parsed payload
+      (req as any)._parsedPayload = payload;
+    }
+    
     // 1. Verify Bearer token
     const authHeader = req.headers.get('authorization');
     const expectedToken = `Bearer ${WEBHOOK_SECRET}`;
@@ -24,8 +70,8 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
     }
 
-    // 2. Parse payload
-    const payload = await req.json();
+    // 2. Parse payload (may already be parsed if gate checked it)
+    const payload = (req as any)._parsedPayload || await req.json();
     const { trigger, lead, links, webinar } = payload;
 
     if (!trigger || !lead || !lead.email) {
@@ -55,7 +101,7 @@ export async function POST(req: NextRequest) {
     // 4. Find lead by email
     let existingLead = await prisma.lead.findUnique({
       where: { email },
-      include: { webinarRegistrations: true }
+      include: { WebinarRegistration: true }
     });
 
     // 5. Create lead if doesn't exist (shouldn't happen normally)
@@ -70,7 +116,7 @@ export async function POST(req: NextRequest) {
           source: 'WebinarJam Webhook',
           sourcePage: webinar?.name || 'Unknown Webinar'
         },
-        include: { webinarRegistrations: true }
+        include: { WebinarRegistration: true }
       });
     }
 

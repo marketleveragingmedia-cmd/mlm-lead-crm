@@ -18,53 +18,38 @@ export default function MasterclassClient({ html }: { html: string }) {
 
       let html = '';
 
-      if (state === 'registered') {
-        const webinarDate = data.webinarDate ? new Date(data.webinarDate) : null;
-        const dateStr = webinarDate ? webinarDate.toLocaleDateString("en-US", { weekday: "long", year: "numeric", month: "long", day: "numeric" }) : "Thursday, December 3, 2026";
-        const timeStr = webinarDate ? webinarDate.toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit", timeZone: "America/New_York" }) + " Eastern Time" : "11:00 AM Eastern Time";
-
+      if (state === 'has_access') {
+        // User already has verified Experience access - direct to community
         html = '<div style="text-align:center; padding:60px 40px;">' +
           '<div style="font-size:3rem; margin-bottom:20px;">&#10003;</div>' +
-          '<h3 style="font-size:1.5rem; color:var(--green); margin:0 0 10px 0;">You&apos;re Registered.</h3>' +
-          '<h4 style="font-size:1.2rem; color:var(--green-deep); margin:0 0 30px 0; font-weight:600;">' + (data.webinarTitle || "Cash Flow Injection Strategy Masterclass") + '</h4>' +
-          '<p style="font-size:1.1rem; margin:0 0 5px 0; color:#666;">' + dateStr + '</p>' +
-          '<p style="font-size:1.1rem; margin:0 0 40px 0; color:#666;">' + timeStr + '</p>' +
-          '<p style="font-size:1rem; line-height:1.6; color:#333; max-width:500px; margin:0 auto;">Your Masterclass Registration Has Been Completed.</p>' +
-          '<p style="font-size:1rem; line-height:1.6; color:#333; max-width:500px; margin:20px auto 0;">Watch Your Email For Your WebinarJam Confirmation And Event Access Information.</p>' +
+          '<h3 style="font-size:1.5rem; color:var(--green); margin:0 0 10px 0;">Welcome Back, Official Cash Flow Visionary!</h3>' +
+          '<h4 style="font-size:1.2rem; color:var(--green-deep); margin:0 0 30px 0; font-weight:600;">Cash Flow Injection Strategy Masterclass</h4>' +
+          '<p style="font-size:1.1rem; margin:0 0 5px 0; color:#666;">24/7 On-Demand Access</p>' +
+          '<p style="font-size:1.1rem; margin:0 0 40px 0; color:#666;">Inside the NLC Community Classroom</p>' +
+          '<p style="font-size:1rem; line-height:1.6; color:#333; max-width:500px; margin:0 auto 30px;">Your Laying The Foundation For Success Experience Is Already Active. Access The On-Demand Masterclass Inside Your Community Classroom.</p>' +
+          '<a href="https://www.skool.com/network-leveraging-cash-flow-4401" target="_blank" rel="noopener noreferrer" class="btn" style="display:inline-block; text-decoration:none; min-width:280px;">Access The Masterclass</a>' +
           '</div>';
-      } else if (state === 'already_registered') {
-        const webinarDate = data.webinarDate ? new Date(data.webinarDate) : null;
-        const dateStr = webinarDate ? webinarDate.toLocaleDateString("en-US", { weekday: "long", year: "numeric", month: "long", day: "numeric" }) : "Thursday, December 3, 2026";
-        const timeStr = webinarDate ? webinarDate.toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit", timeZone: "America/New_York" }) + " Eastern Time" : "11:00 AM Eastern Time";
-
+      } else if (state === 'lead_captured') {
+        // New lead captured - direct to Experience purchase
         html = '<div style="text-align:center; padding:60px 40px;">' +
           '<div style="font-size:3rem; margin-bottom:20px;">&#10003;</div>' +
-          '<h3 style="font-size:1.5rem; color:var(--green); margin:0 0 10px 0;">You&apos;re Already Registered.</h3>' +
-          '<h4 style="font-size:1.2rem; color:var(--green-deep); margin:0 0 30px 0; font-weight:600;">' + (data.webinarTitle || "Cash Flow Injection Strategy Masterclass") + '</h4>' +
-          '<p style="font-size:1.1rem; margin:0 0 5px 0; color:#666;">' + dateStr + '</p>' +
-          '<p style="font-size:1.1rem; margin:0 0 40px 0; color:#666;">' + timeStr + '</p>' +
-          '<p style="font-size:1rem; line-height:1.6; color:#333; max-width:500px; margin:0 auto;">Your Registration Is Already Confirmed.</p>' +
-          '<p style="font-size:1rem; line-height:1.6; color:#333; max-width:500px; margin:20px auto 0;">Watch Your Email For Your WebinarJam Event Information.</p>' +
-          '</div>';
-      } else if (state === 'premium_pending') {
-        html = '<div style="text-align:center; padding:60px 40px;">' +
-          '<h3 style="font-size:1.8rem; color:var(--green-deep); margin:0 0 20px 0;">One More Step</h3>' +
-          '<p style="font-size:1.1rem; line-height:1.6; color:#333; max-width:520px; margin:0 auto 30px;">Your Masterclass Seat Is Included With Premium SKOOL Membership.</p>' +
+          '<h3 style="font-size:1.5rem; color:var(--green); margin:0 0 20px 0;">One More Step To Access The Masterclass</h3>' +
+          '<p style="font-size:1.1rem; line-height:1.6; color:#333; max-width:520px; margin:0 auto 30px;">The On-Demand Masterclass Is Included With The Laying The Foundation For Success Experience.</p>' +
           '<div style="background:#f8f9fa; border-radius:8px; padding:30px; max-width:500px; margin:0 auto 30px;">' +
-          '<h4 style="font-size:1.3rem; color:var(--green); margin:0 0 15px 0;">Premium SKOOL Membership</h4>' +
-          '<p style="font-size:2rem; font-weight:700; color:var(--green-deep); margin:0 0 5px 0;">$50 Per Year</p>' +
+          '<h4 style="font-size:1.3rem; color:var(--green); margin:0 0 15px 0;">Laying The Foundation For Success Experience 2026 - 2027</h4>' +
+          '<p style="font-size:2rem; font-weight:700; color:var(--green-deep); margin:0 0 5px 0;">$97 One-Time</p>' +
           '<p style="font-size:0.95rem; color:#666; margin:0 0 20px 0;">Includes:</p>' +
           '<ul style="text-align:left; margin:0; padding:0 0 0 20px; list-style:disc; color:#333;">' +
-          '<li style="margin-bottom:8px;">The Live Cash Flow Injection Strategy Masterclass</li>' +
-          '<li style="margin-bottom:8px;">One Year Of Premium SKOOL Access</li>' +
-          '<li>Official Cash Flow Visionary Status</li>' +
+          '<li style="margin-bottom:8px;">The On-Demand Cash Flow Injection Strategy Masterclass</li>' +
+          '<li style="margin-bottom:8px;">Official Cash Flow Visionary Status</li>' +
+          '<li style="margin-bottom:8px;">Foundation Experience Classroom Access</li>' +
+          '<li>Guided Onboarding, Walkthroughs And Workshops</li>' +
           '</ul>' +
           '</div>' +
-          '<a href="' + data.skoolPlansUrl + '" class="btn" style="display:inline-block; text-decoration:none; margin-bottom:30px; min-width:280px;">Continue To Premium Membership</a>' +
+          '<a href="https://www.skool.com/network-leveraging-cash-flow-4401" target="_blank" rel="noopener noreferrer" class="btn" style="display:inline-block; text-decoration:none; margin-bottom:30px; min-width:280px;">Continue To The Experience</a>' +
           '<div style="font-size:0.9rem; line-height:1.6; color:#666; max-width:540px; margin:0 auto;">' +
-          '<p style="margin:0 0 10px 0;">After Your Premium Membership Is Confirmed, Your Masterclass Registration Will Be Completed Automatically.</p>' +
-          '<p style="margin:0 0 10px 0;">Membership Verification May Take Up To Approximately Two Hours To Sync.</p>' +
-          '<p style="margin:0;">Do Not Resubmit The Masterclass Registration Form While Your Membership Is Syncing.</p>' +
+          '<p style="margin:0 0 10px 0;">Join Or Sign In To The NLC Community And Purchase The $97 Experience Inside SKOOL.</p>' +
+          '<p style="margin:0;">Your On-Demand Masterclass Access Will Be Available Immediately After Purchase.</p>' +
           '</div>' +
           '</div>';
       } else if (state === 'error') {
@@ -97,12 +82,13 @@ export default function MasterclassClient({ html }: { html: string }) {
         lastName: (form.querySelector('#lastName') as HTMLInputElement).value.trim(),
         email: (form.querySelector('#email') as HTMLInputElement).value.trim(),
         phone: (form.querySelector('#phone') as HTMLInputElement).value.trim() || undefined,
-        source: 'Masterclass Registration Page',
+        source: 'Masterclass On-Demand Page',
         sourcePage: window.location.href
       };
 
       try {
-        const response = await fetch('/api/webinar/register/CFI-2026-12-03', {
+        // Use lead capture API (not webinar registration) for on-demand flow
+        const response = await fetch('/api/leads', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify(formData)
@@ -114,20 +100,12 @@ export default function MasterclassClient({ html }: { html: string }) {
           throw new Error(data.error || data.message || 'Registration failed');
         }
 
-        if (data.success) {
-          if (data.alreadyPremium) {
-            // Premium members: redirect to custom confirmation page
-            const params = new URLSearchParams({
-              firstName: formData.firstName,
-              email: formData.email,
-              url: data.liveRoomUrl || ''
-            });
-            window.location.href = `/cash-flow-injection-masterclass/confirmed?${params.toString()}`;
-          } else if (data.requiresPremium && data.skoolPlansUrl) {
-            showState('premium_pending', data);
-          } else {
-            showState('registered', data);
-          }
+        // Check if user already has Foundation Experience access
+        if (data.lead?.foundationExperiencePurchased || data.lead?.officialCashFlowVisionary) {
+          showState('has_access', data);
+        } else {
+          // New lead or existing lead without access - route to Experience purchase
+          showState('lead_captured', data);
         }
         
       } catch (error) {

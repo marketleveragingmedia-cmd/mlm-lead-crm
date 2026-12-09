@@ -60,7 +60,7 @@ async function createPendingRegistration() {
       status: 'pending',
       registrationStatus: 'pending',
       webinarEligible: false,
-      qualified: false,
+      qualifiedAt: null,
       registrationAttempts: 0,
     }
   });

@@ -57,8 +57,9 @@ export async function POST(request: NextRequest) {
         fromDomain: template.defaultFromDomain,
         fromName: template.defaultFromName,
         fromEmail: `hello@${template.defaultFromDomain}`,
-        emails: template.emails, // Store as JSON
+        emails: JSON.parse(JSON.stringify(template.emails)), // Store as JSON
         active: active !== undefined ? active : true,
+        updatedAt: new Date(),
       };
     } else {
       // Create custom automation
@@ -78,8 +79,9 @@ export async function POST(request: NextRequest) {
         fromDomain: fromDomain || 'm.networkleveragingcashflow.com',
         fromName: fromName || 'Network Leveraging Cash Flow',
         fromEmail: `hello@${fromDomain || 'm.networkleveragingcashflow.com'}`,
-        emails,
+        emails: JSON.parse(JSON.stringify(emails)),
         active: active !== undefined ? active : true,
+        updatedAt: new Date(),
       };
     }
 

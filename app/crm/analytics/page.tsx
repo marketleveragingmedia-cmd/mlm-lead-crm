@@ -239,7 +239,7 @@ async function RecentEvents() {
     orderBy: { occurredAt: 'desc' },
     take: 20,
     include: {
-      lead: {
+      Lead: {
         select: {
           firstName: true,
           lastName: true,
@@ -270,7 +270,7 @@ async function RecentEvents() {
         }}>
           <div>
             <span style={{ fontWeight: '600', color: 'var(--green-deep)' }}>
-              {event.lead.firstName} {event.lead.lastName}
+              {event.Lead.firstName} {event.Lead.lastName}
             </span>
             <span style={{ color: 'var(--muted)', marginLeft: '8px' }}>
               {event.eventType}
