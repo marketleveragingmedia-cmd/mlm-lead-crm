@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NLC Masterclass On-Demand Transition | Implementation Report | December 2026</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; line-height: 1.6; color: #333; max-width: 900px; margin: 0 auto; padding: 40px 20px; background: #fff; }
+    h1 { color: #1E8E5A; font-size: 28px; margin-bottom: 8px; border-bottom: 3px solid #C9A441; padding-bottom: 12px; }
+    h2 { color: #1E8E5A; font-size: 20px; margin: 32px 0 16px; border-left: 4px solid #C9A441; padding-left: 12px; }
+    h3 { color: #333; font-size: 16px; margin: 20px 0 10px; }
+    p { margin-bottom: 12px; }
+    .subtitle { color: #666; font-size: 14px; margin-bottom: 24px; }
+    .status-badge { display: inline-block; padding: 4px 12px; border-radius: 4px; font-size: 12px; font-weight: 600; margin-left: 8px; }
+    .complete { background: #d4edda; color: #155724; }
+    .pending { background: #fff3cd; color: #856404; }
+    .blocked { background: #f8d7da; color: #721c24; }
+    table { width: 100%; border-collapse: collapse; margin: 16px 0 24px; font-size: 14px; }
+    th, td { border: 1px solid #ddd; padding: 10px 12px; text-align: left; }
+    th { background: #f8f9fa; font-weight: 600; color: #1E8E5A; }
+    tr:nth-child(even) { background: #fafafa; }
+    code { background: #f4f4f4; padding: 2px 6px; border-radius: 3px; font-family: 'Consolas', monospace; font-size: 13px; }
+    .code-block { background: #f8f9fa; border: 1px solid #e9ecef; border-radius: 6px; padding: 16px; margin: 12px 0; overflow-x: auto; font-family: 'Consolas', monospace; font-size: 13px; white-space: pre-wrap; }
+    .summary-box { background: linear-gradient(135deg, #1E8E5A 0%, #065F46 100%); color: white; padding: 24px; border-radius: 8px; margin: 24px 0; }
+    .summary-box h3 { color: #C9A441; margin-bottom: 12px; }
+    .summary-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin-top: 16px; }
+    .summary-item { background: rgba(255,255,255,0.1); padding: 12px; border-radius: 6px; }
+    .summary-item strong { display: block; color: #C9A441; font-size: 13px; margin-bottom: 4px; }
+    ul { margin: 12px 0 12px 24px; }
+    li { margin-bottom: 6px; }
+    .checklist { list-style: none; margin-left: 0; }
+    .checklist li { padding: 8px 0; border-bottom: 1px solid #eee; }
+    .checklist li:before { content: "✅ "; }
+    .checklist li.pending:before { content: "⏳ "; }
+    .checklist li.blocked:before { content: "🚫 "; }
+    .file-list { background: #f8f9fa; border-radius: 6px; padding: 16px; margin: 12px 0; }
+    .file-list code { display: block; margin: 4px 0; }
+    .warning { background: #fff3cd; border-left: 4px solid #C9A441; padding: 12px 16px; margin: 16px 0; border-radius: 0 6px 6px 0; }
+    .section-divider { border: 0; height: 2px; background: linear-gradient(to right, #1E8E5A, #C9A441, transparent); margin: 40px 0; }
+    @media print { body { padding: 20px; } .summary-box { -webkit-print-color-adjust: exact; print-color-adjust: exact; } }
+  </style>
+</head>
+<body>
+
+<h1>NLC Masterclass On-Demand Transition</h1>
+<p class="subtitle">Implementation Report | December 9, 2026 | Prepared for MzSamantha</p>
+
+<div class="summary-box">
+  <h3>Executive Summary</h3>
+  <p>Successfully transitioned the Cash Flow Injection Strategy Masterclass from scheduled WebinarJam delivery to evergreen 24/7 on-demand access inside the NLC SKOOL Community. All code changes deployed to production.</p>
+  <div class="summary-grid">
+    <div class="summary-item">
+      <strong>Deployment Status</strong>
+      Production (Vercel)
+    </div>
+    <div class="summary-item">
+      <strong>Commit</strong>
+      481266b
+    </div>
+    <div class="summary-item">
+      <strong>Repository</strong>
+      mlm-lead-crm
+    </div>
+    <div class="summary-item">
+      <strong>Branch</strong>
+      master
+    </div>
+  </div>
+</div>
+
+<h2>1. Changed Files</h2>
+
+<div class="file-list">
+  <code>lib/masterclass-html.ts</code>
+  <code>app/foundation-experience/v18-2-body.ts</code>
+  <code>app/cash-flow-injection-masterclass/MasterclassClient.tsx</code>
+  <code>app/api/webhooks/webinarjam/route.ts</code>
+  <code>lib/automation-templates.ts</code>
+  <code>app/api/crm/automations/route.ts</code>
+  <code>app/api/crm/broadcasts/route.ts</code>
+  <code>app/crm/analytics/page.tsx</code>
+  <code>app/crm/skool-events/page.tsx</code>
+  <code>lib/standard-member-automation.ts</code>
+  <code>lib/personalize-simulator-results.ts</code>
+  <code>scripts/create-pending-masterclass-registration.ts</code>
+  <code>scripts/seed-webinar-events.ts</code>
+  <code>scripts/verify-webinarjam-registration.ts</code>
+  <code style="color: #721c24;">DELETED: app/foundation-experience/FoundationExperiencePage.backup.tsx</code>
+  <code style="color: #155724;">ADDED: TRANSITION-CHECKPOINT-DEC-2026.md</code>
+</div>
+
+<hr class="section-divider">
+
+<h2>2. Masterclass Page Updates</h2>
+<p><strong>URL:</strong> <code>https://masterclass.cashflowvisionaries.com</code></p>
+<p><strong>File:</strong> <code>lib/masterclass-html.ts</code></p>
+
+<table>
+  <tr><th>Element</th><th>Before</th><th>After</th></tr>
+  <tr><td>Hero description</td><td>"A Live Masterclass Designed To..."</td><td>"An On-Demand Masterclass Designed To Introduce A Different Way Of Seeing Cash Flow, Community And What Is Possible In Today's Economy."</td></tr>
+  <tr><td>Date/Time badges</td><td>"Thursday, December 3, 2026" / "11:00 AM Eastern Time"</td><td>"24/7 On-Demand Access" / "Inside the NLC Community Classroom"</td></tr>
+  <tr><td>Header CTA</td><td>"Reserve My Seat"</td><td>"Access The Masterclass"</td></tr>
+  <tr><td>Form heading</td><td>"Reserve Your Seat"</td><td>"Access The Masterclass"</td></tr>
+  <tr><td>Form submit button</td><td>"Continue To Registration"</td><td>"Continue To Access"</td></tr>
+  <tr><td>Pricing offer</td><td>"Premium SKOOL Membership: $50 Per Year"</td><td>"Laying The Foundation For Success Experience 2026 - 2027: $97 One-Time"</td></tr>
+  <tr><td>Value section heading</td><td>"The Value Extends Beyond The Live Session."</td><td>"The Value Extends Beyond The Masterclass."</td></tr>
+  <tr><td>Bottom CTA</td><td>Scheduled date/time</td><td>"24/7 On-Demand Access • Inside the NLC Community"</td></tr>
+</table>
+
+<hr class="section-divider">
+
+<h2>3. Foundation Experience Page Updates</h2>
+<p><strong>File:</strong> <code>app/foundation-experience/v18-2-body.ts</code></p>
+
+<h3>Changes Made:</h3>
+<ul>
+  <li><strong>Removed:</strong> Cash Flow numerical illustration cards (8-week progression, Citizen/Enterprise cash flow grids)</li>
+  <li><strong>Relocated:</strong> Masterclass section moved into Network Effect section space</li>
+  <li><strong>Updated:</strong> Masterclass info box from scheduled date/time to "24/7 On-Demand Access / Inside the NLC Community Classroom"</li>
+  <li><strong>Preserved:</strong> "One Connection Can Create Awareness" heading and educational text</li>
+  <li><strong>Preserved:</strong> Cash Flow Injection Simulator section in original location</li>
+  <li><strong>Preserved:</strong> $97 Experience offer and checkout functionality</li>
+</ul>
+
+<hr class="section-divider">
+
+<h2>4. MasterclassClient.tsx Updates</h2>
+<p><strong>File:</strong> <code>app/cash-flow-injection-masterclass/MasterclassClient.tsx</code></p>
+
+<h3>Flow Changes:</h3>
+<table>
+  <tr><th>Scenario</th><th>Before</th><th>After</th></tr>
+  <tr><td>API endpoint</td><td><code>/api/webinar/register/CFI-2026-12-03</code></td><td><code>/api/leads</code></td></tr>
+  <tr><td>Premium member</td><td>Redirect to WebinarJam confirmation</td><td>Show "Welcome Back" + link to SKOOL Community</td></tr>
+  <tr><td>Non-premium</td><td>Show "premium_pending" with $50/yr offer</td><td>Show "lead_captured" with $97 Experience offer</td></tr>
+  <tr><td>Source tracking</td><td>"Masterclass Registration Page"</td><td>"Masterclass On-Demand Page"</td></tr>
+</table>
+
+<hr class="section-divider">
+
+<h2>5. WebinarJam Webhook Gating</h2>
+<p><strong>File:</strong> <code>app/api/webhooks/webinarjam/route.ts</code></p>
+
+<h3>Implementation:</h3>
+<ul>
+  <li>Added <code>WEBINARJAM_SCHEDULED_ACTIVE</code> environment variable gate (default: false)</li>
+  <li>Retired event ID: WebinarJam webinarId <code>32</code> (CFI-2026-12-03)</li>
+  <li>Webhook returns 200 OK with <code>gated: true</code> for retired events</li>
+  <li>Infrastructure preserved for future webinar events</li>
+</ul>
+
+<div class="code-block">// Reactivation procedure:
+// Set environment variable: WEBINARJAM_SCHEDULED_ACTIVE=true
+// Or remove webinarId 32 from RETIRED_SCHEDULED_EVENTS array</div>
+
+<h3>Preserved Infrastructure:</h3>
+<ul>
+  <li>WebinarJam webhook handler (<code>/api/webhooks/webinarjam</code>)</li>
+  <li>WebinarJamEvent database table and records</li>
+  <li>WebinarRegistration records (3 active with premium_pending status)</li>
+  <li>All Global Control CRM tags</li>
+  <li>Scheduled email infrastructure</li>
+</ul>
+
+<hr class="section-divider">
+
+<h2>6. Seven-Day Experience Email Automation</h2>
+<p><strong>File:</strong> <code>lib/automation-templates.ts</code></p>
+<p><strong>Template ID:</strong> <code>foundation-experience-7day</code></p>
+<p><strong>Trigger:</strong> <code>foundation_experience_purchase</code> (verified $97 purchase only)</p>
+
+<table>
+  <tr><th>Day</th><th>Delay</th><th>Subject Line</th></tr>
+  <tr><td>01</td><td>Immediate</td><td>Welcome, Cash Flow Visionary! Your Experience Begins NOW!</td></tr>
+  <tr><td>02</td><td>+24 hours</td><td>Everything Has Changed. Your Opportunity Begins NOW!</td></tr>
+  <tr><td>03</td><td>+48 hours</td><td>Your Vision. Your Purpose. Your Cash Flow.</td></tr>
+  <tr><td>04</td><td>+72 hours</td><td>Understanding Becomes Action. Are You Ready?</td></tr>
+  <tr><td>05</td><td>+96 hours</td><td>The Power of Connection. Who Are Your Three?</td></tr>
+  <tr><td>06</td><td>+120 hours</td><td>Connection Creates the Foundation. Duplication Creates the Momentum.</td></tr>
+  <tr><td>07</td><td>+144 hours</td><td>The Time Is NOW! What Will You Do With What You Know?</td></tr>
+</table>
+
+<h3>CTA Destinations (Verified):</h3>
+<table>
+  <tr><th>CTA</th><th>URL</th><th>Status</th></tr>
+  <tr><td>Access Your Experience</td><td><code>https://skool.com/network-leveraging-cash-flow-4401</code></td><td>✅ Verified</td></tr>
+  <tr><td>Cash Flow Injection Simulator</td><td><code>https://simulator.cashflowvisionaries.com</code></td><td>✅ Verified</td></tr>
+  <tr><td>Request Your Invitation</td><td><code>https://nlc-main.citizenactivation.com/request</code></td><td>✅ Verified</td></tr>
+</table>
+
+<hr class="section-divider">
+
+<h2>7. CAS Subdomain Configuration</h2>
+
+<table>
+  <tr><th>Setting</th><th>Value</th></tr>
+  <tr><td>Subdomain</td><td><code>nlc-main</code></td></tr>
+  <tr><td>Production URL</td><td><code>https://nlc-main.citizenactivation.com/request</code></td></tr>
+  <tr><td>Account Email</td><td><code>networkleveragingcashflow+nlcmain@gmail.com</code></td></tr>
+  <tr><td>Account Name</td><td>Samantha Hill</td></tr>
+  <tr><td>Referral Code</td><td><code>6177679329</code></td></tr>
+  <tr><td>Status</td><td>Active</td></tr>
+</table>
+
+<h3>Schema Change:</h3>
+<p>Removed unique constraint on <code>referralCode</code> in CAS Prisma schema to allow MzSamantha's referral code across multiple NLC entry points.</p>
+
+<hr class="section-divider">
+
+<h2>8. Pre-Existing Bug Fixes</h2>
+<p>Resolved TypeScript errors discovered during build verification:</p>
+
+<table>
+  <tr><th>File</th><th>Issue</th><th>Fix</th></tr>
+  <tr><td>app/api/webhooks/webinarjam/route.ts</td><td>Incorrect relation name <code>webinarRegistrations</code></td><td>Changed to <code>WebinarRegistration</code></td></tr>
+  <tr><td>app/crm/analytics/page.tsx</td><td>Incorrect relation name <code>lead</code></td><td>Changed to <code>Lead</code></td></tr>
+  <tr><td>app/crm/skool-events/page.tsx</td><td>Incorrect relation name <code>lead</code></td><td>Changed to <code>Lead</code></td></tr>
+  <tr><td>lib/standard-member-automation.ts</td><td>Multiple incorrect relation names</td><td>Fixed all Prisma relation references</td></tr>
+  <tr><td>app/api/crm/automations/route.ts</td><td>Missing <code>updatedAt</code> field</td><td>Added <code>updatedAt: new Date()</code></td></tr>
+  <tr><td>app/api/crm/broadcasts/route.ts</td><td>Missing <code>updatedAt</code> field</td><td>Added <code>updatedAt: new Date()</code></td></tr>
+  <tr><td>scripts/*.ts</td><td>Outdated field names</td><td>Updated to match current schema</td></tr>
+</table>
+
+<hr class="section-divider">
+
+<h2>9. Rollback Procedure</h2>
+
+<div class="code-block"># Git rollback to pre-transition state
+cd /root/.openclaw/workspace/mlm-lead-crm
+git revert 481266b
+
+# Or restore from checkpoint branch
+git checkout transition-checkpoint-20261208_233843
+
+# Or restore from stash
+git stash apply stash@{0}</div>
+
+<h3>Database Rollback (CAS):</h3>
+<div class="code-block"># Delete nlc-main account if needed
+DELETE FROM admins WHERE subdomain = 'nlc-main';
+
+# Re-add unique constraint if needed
+CREATE UNIQUE INDEX "admins_referralCode_key" ON admins("referralCode");</div>
+
+<hr class="section-divider">
+
+<h2>10. Launch Gates</h2>
+
+<ul class="checklist">
+  <li>Masterclass page updated to on-demand</li>
+  <li>Foundation Experience page updated</li>
+  <li>MasterclassClient.tsx on-demand flow</li>
+  <li>WebinarJam webhook gated</li>
+  <li>7-Day email automation created</li>
+  <li>nlc-main subdomain configured</li>
+  <li>CAS referral code constraint removed</li>
+  <li>Build verification passed</li>
+  <li>Deployed to production</li>
+  <li class="pending">Recorded Masterclass uploaded to SKOOL classroom (Owner action required)</li>
+</ul>
+
+<div class="warning">
+  <strong>⚠️ Final Launch Gate:</strong> The recorded Masterclass video must be uploaded and accessible in the SKOOL classroom before the 7-Day email automation is activated for production sends. Emails promise "24/7 On-Demand Access" which requires the content to be available.
+</div>
+
+<hr class="section-divider">
+
+<h2>11. Deployment Details</h2>
+
+<table>
+  <tr><th>Item</th><th>Value</th></tr>
+  <tr><td>Repository</td><td><code>marketleveragingmedia-cmd/mlm-lead-crm</code></td></tr>
+  <tr><td>Branch</td><td><code>master</code></td></tr>
+  <tr><td>Commit</td><td><code>481266b</code></td></tr>
+  <tr><td>Commit Message</td><td>On-demand Masterclass transition + 7-Day Foundation Experience automation</td></tr>
+  <tr><td>Build Status</td><td>✅ Passed</td></tr>
+  <tr><td>Build ID</td><td><code>31JvDR68wWDh3jRBC1j0L</code></td></tr>
+  <tr><td>Vercel Project</td><td><code>prj_FkYIWeM9b6ZHJRLOealUkqWXpjUs</code></td></tr>
+  <tr><td>Deployment</td><td>Auto-deployed via GitHub push</td></tr>
+</table>
+
+<hr class="section-divider">
+
+<div class="summary-box" style="background: linear-gradient(135deg, #065F46 0%, #1E8E5A 100%);">
+  <h3>Implementation Complete</h3>
+  <p>All technical implementation is complete and deployed. The only remaining action is uploading the recorded Masterclass to the SKOOL classroom to satisfy the final launch gate.</p>
+  <p style="margin-top: 16px; font-size: 14px; opacity: 0.9;">Report generated: December 9, 2026 01:45 UTC<br>Prepared by: OpenClaw Agent</p>
+</div>
+
+</body>
+</html>
